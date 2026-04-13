@@ -1,0 +1,124 @@
+"""
+zoo_simulation.py
+
+A small zoo simulation demonstrating:
+- Object-oriented programming
+- Inheritance and polymorphism
+- Abstract base classes
+- State changes over time
+"""
+
+from abc import ABC, abstractmethod
+from typing import List
+import random
+import time
+
+
+# ---------- Base Classes ----------
+
+class Animal(ABC):
+    def __init__(self, name: str, species: str, energy: int = 100):
+        self.name = name
+        self.species = species
+        self.energy = energy
+
+    @abstractmethod
+    def make_sound(self) -> str:
+        pass
+
+    @abstractmethod
+    def eat(self) -> None:
+        pass
+
+    def sleep(self) -> None:
+        print(f"{self.name} the {self.species} is sleeping.")
+        self.energy = min(100, self.energy + 25)
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.species}) - Energy: {self.energy}"
+
+
+# ---------- Animal Types ----------
+
+class Lion(Animal):
+    def __init__(self, name: str):
+        super().__init__(name, "Lion")
+
+    def make_sound(self) -> str:
+        return "Roar!"
+
+    def eat(self) -> None:
+        print(f"{self.name} eats meat.")
+        self.energy = min(100, self.energy + 40)
+
+
+class Elephant(Animal):
+    def __init__(self, name: str):
+        super().__init__(name, "Elephant")
+
+    def make_sound(self) -> str:
+        return "Trumpet!"
+
+    def eat(self) -> None:
+        print(f"{self.name} eats plants.")
+        self.energy = min(100, self.energy + 30)
+
+
+class Monkey(Animal):
+    def __init__(self, name: str):
+        super().__init__(name, "Monkey")
+
+    def make_sound(self) -> str:
+        return "Ooh ooh aah aah!"
+
+    def eat(self) -> None:
+        print(f"{self.name} eats fruit.")
+        self.energy = min(100, self.energy + 20)
+
+
+# ---------- Zoo Controller ----------
+
+class Zoo:
+    def __init__(self):
+        self.animals: List[Animal] = []
+
+    def add_animal(self, animal: Animal) -> None:
+        self.animals.append(animal)
+        print(f"Added {animal.name} the {animal.species} to the zoo.")
+
+    def simulate_day(self) -> None:
+        print("\n--- A new day at the zoo begins ---")
+
+        for animal in self.animals:
+            action = random.choice(["eat", "sleep", "sound"])
+            animal.energy -= random.randint(5, 20)
+
+            if action == "eat":
+                animal.eat()
+            elif action == "sleep":
+                animal.sleep()
+            else:
+                print(f"{animal.name} says: {animal.make_sound()}")
+
+            print(animal)
+
+        print("--- The zoo closes for the night ---\n")
+
+
+# ---------- Main Simulation ----------
+
+def main() -> None:
+    zoo = Zoo()
+    zoo.add_animal(Lion("Leo"))
+    zoo.add_animal(Elephant("Dumbo"))
+    zoo.add_animal(Monkey("Milo"))
+
+    for day in range(3):
+        print(f"DAY {day + 1}")
+        zoo.simulate_day()
+        time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()
+``
